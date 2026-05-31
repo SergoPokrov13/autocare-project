@@ -61,5 +61,12 @@
 
     <script src="script.js"></script>
     <script src="analytics-chart.js"></script>
+    <script>
+        setTimeout(function() {
+            if (typeof updateCharts === 'function') {
+                updateCharts();
+            }
+        }, 100);
+    </script>
 </body>
 </html>
