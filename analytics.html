@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoCare - Аналитика</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🚗</span>
+                <span class="logo-text">AutoCare</span>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Дашборд</a>
+                <a href="expenses.html" class="nav-link">Расходы</a>
+                <a href="analytics.html" class="nav-link active">Аналитика</a>
+            </nav>
+        </header>
+
+        <main class="main">
+            <h1>📈 Аналитика расходов</h1>
+            
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h3>⛽ Динамика расхода топлива (л/100 км)</h3>
+                    <canvas id="fuelChart" width="400" height="300"></canvas>
+                    <p class="chart-note">* Показаны последние 10 заправок</p>
+                </div>
+
+                <div class="chart-card">
+                    <h3>🥧 Структура расходов</h3>
+                    <canvas id="structureChart" width="400" height="300"></canvas>
+                </div>
+
+                <div class="chart-card full-width">
+                    <h3>📅 Расходы по месяцам (₽)</h3>
+                    <canvas id="monthlyChart" width="800" height="300"></canvas>
+                </div>
+            </div>
+
+            <div class="analytics-summary">
+                <div class="summary-item">
+                    <span>🏆 Средний расход топлива:</span>
+                    <strong id="avgFuelDisplay">—</strong>
+                </div>
+                <div class="summary-item">
+                    <span>📊 Самая дорогая заправка:</span>
+                    <strong id="maxRefuelDisplay">—</strong>
+                </div>
+                <div class="summary-item">
+                    <span>🔧 Самый дорогой ремонт:</span>
+                    <strong id="maxRepairDisplay">—</strong>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="analytics-chart.js"></script>
+</body>
+</html>

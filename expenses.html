@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoCare - Учет расходов</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🚗</span>
+                <span class="logo-text">AutoCare</span>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Дашборд</a>
+                <a href="expenses.html" class="nav-link active">Расходы</a>
+                <a href="analytics.html" class="nav-link">Аналитика</a>
+            </nav>
+        </header>
+
+        <main class="main">
+            <h1>📊 Полный учет расходов</h1>
+            
+            <div class="expense-tabs">
+                <button class="expense-tab-btn active" data-table="refuels-table">⛽ Заправки</button>
+                <button class="expense-tab-btn" data-table="repairs-table">🔧 Ремонты и ТО</button>
+            </div>
+
+            <div class="table-container active" id="refuels-table">
+                <div class="table-header">
+                    <h3>История заправок</h3>
+                    <button class="btn btn-sm btn-danger" id="clearRefuelsBtn">🗑️ Очистить все</button>
+                </div>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr><th>Дата</th><th>Пробег (км)</th><th>Литры</th><th>Цена/л</th><th>Сумма (₽)</th><th>Расход (л/100км)</th><th></th></tr>
+                        </thead>
+                        <tbody id="refuelsTableBody">
+                            <tr><td colspan="7">Нет заправок</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="table-container" id="repairs-table">
+                <div class="table-header">
+                    <h3>История ремонтов и ТО</h3>
+                    <button class="btn btn-sm btn-danger" id="clearRepairsBtn">🗑️ Очистить все</button>
+                </div>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr><th>Дата</th><th>Пробег (км)</th><th>Описание</th><th>Категория</th><th>Сумма (₽)</th><th></th></tr>
+                        </thead>
+                        <tbody id="repairsTableBody">
+                            <tr><td colspan="6">Нет ремонтов</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="total-stats">
+                <div class="total-stat-card">
+                    <span>⛽ Всего на топливо:</span>
+                    <strong id="totalFuelCost">0 ₽</strong>
+                </div>
+                <div class="total-stat-card">
+                    <span>🔧 Всего на ремонт:</span>
+                    <strong id="totalRepairCost">0 ₽</strong>
+                </div>
+                <div class="total-stat-card total-all">
+                    <span>💰 ИТОГО РАСХОДОВ:</span>
+                    <strong id="totalAllCost">0 ₽</strong>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

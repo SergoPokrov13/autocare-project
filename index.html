@@ -1,0 +1,158 @@
+ <!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>AutoCare - Дашборд</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🚗</span>
+                <span class="logo-text">AutoCare</span>
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link active">Дашборд</a>
+                <a href="expenses.html" class="nav-link">Расходы</a>
+                <a href="analytics.html" class="nav-link">Аналитика</a>
+            </nav>
+        </header>
+
+        <main class="main">
+            <section class="car-card">
+                <div class="car-info" id="carInfo">
+                    <div class="car-placeholder" id="carPlaceholder">
+                        <span class="car-icon">🚙</span>
+                        <p>Данные об авто не добавлены</p>
+                        <button class="btn btn-primary" id="editCarBtn">➕ Добавить автомобиль</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-title">💰 Общие расходы</div>
+                    <div class="stat-value" id="totalExpenses">0 ₽</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-title">⛽ Расход топлива</div>
+                    <div class="stat-value" id="avgConsumption">—</div>
+                    <div class="stat-unit">л/100 км</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-title">📏 Стоимость 1 км</div>
+                    <div class="stat-value" id="costPerKm">0 ₽</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-title">🔧 Ремонты</div>
+                    <div class="stat-value" id="repairsCount">0</div>
+                </div>
+            </section>
+
+            <section class="quick-add">
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="refuel">⛽ Заправка</button>
+                    <button class="tab-btn" data-tab="repair">🔧 Ремонт/ТО</button>
+                </div>
+
+                <div class="tab-content active" id="refuelTab">
+                    <form id="refuelForm" class="add-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>📅 Дата</label>
+                                <input type="date" id="refuelDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label>📊 Пробег (км)</label>
+                                <input type="number" id="refuelMileage" placeholder="например 12500" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>⛽ Литры</label>
+                                <input type="number" step="0.01" id="refuelLiters" placeholder="45.5" required>
+                            </div>
+                            <div class="form-group">
+                                <label>💰 Цена за литр (₽)</label>
+                                <input type="number" step="0.01" id="refuelPrice" placeholder="52.3" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-success">➕ Добавить заправку</button>
+                    </form>
+                </div>
+
+                <div class="tab-content" id="repairTab">
+                    <form id="repairForm" class="add-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>📅 Дата</label>
+                                <input type="date" id="repairDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label>📊 Пробег (км)</label>
+                                <input type="number" id="repairMileage" placeholder="например 12500" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>🔧 Описание</label>
+                                <input type="text" id="repairDesc" placeholder="Замена масла, фильтров" required>
+                            </div>
+                            <div class="form-group">
+                                <label>💰 Стоимость (₽)</label>
+                                <input type="number" step="0.01" id="repairCost" placeholder="3500" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>📁 Категория</label>
+                            <select id="repairCategory">
+                                <option value="parts">Запчасти</option>
+                                <option value="labor">Работа</option>
+                                <option value="other">Другое</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-success">➕ Добавить ремонт</button>
+                    </form>
+                </div>
+            </section>
+
+            <section class="recent-section">
+                <h2>📋 Последние операции</h2>
+                <div class="recent-list" id="recentList">
+                    <p class="empty-message">Нет записей. Добавьте первую заправку или ремонт!</p>
+                </div>
+            </section>
+        </main>
+
+        <div id="carModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3>🚗 Данные автомобиля</h3>
+                <form id="carForm">
+                    <div class="form-group">
+                        <label>Марка</label>
+                        <input type="text" id="carBrand" placeholder="Toyota, Kia, Lada..." required>
+                    </div>
+                    <div class="form-group">
+                        <label>Модель</label>
+                        <input type="text" id="carModel" placeholder="Camry, Rio, Vesta..." required>
+                    </div>
+                    <div class="form-group">
+                        <label>Год выпуска</label>
+                        <input type="number" id="carYear" placeholder="2020">
+                    </div>
+                    <div class="form-group">
+                        <label>Начальный пробег (км)</label>
+                        <input type="number" id="carMileage" placeholder="0" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">💾 Сохранить</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
